@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: demo
+  description: |
+    Aplicação Kubernetes gerada via Backstage Scaffolder.
+    
+    Time responsável: devops
+    Ambiente inicial: dev
+    Porta: 3000
+    Healthcheck: /health
+  tags:
+    - kubernetes
+    - nodejs
+    - dev
+  annotations:
+    # Link para o repositório GitHub
+    github.com/project-slug: demo
+    # Link para o Helm Chart
+    backstage.io/kubernetes-id: demo
+    # Localização do Helm Chart no repositório
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: service
+  lifecycle: production
+  owner: devops
+  # Sistema ao qual esta aplicação pertence (pode ser customizado)
+  system: default
+  # Dependências e relacionamentos podem ser adicionados aqui
+  # dependsOn: []
+  # providesApis: []
+

@@ -1,0 +1,136 @@
+# ============================================================================
+# Values.yaml - Configurações do Helm Chart
+# 
+# Este arquivo contém os valores padrão para o Helm Chart.
+# Os valores são preenchidos automaticamente com os dados do formulário.
+# ============================================================================
+
+# Nome da aplicação
+name: demo
+
+# Imagem Docker
+image:
+  repository: demo
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Configurações da aplicação
+app:
+  name: demo
+  port: 3000
+  healthcheckPath: /health
+  environment: dev
+
+# Configurações do Deployment
+replicaCount: 1
+
+# Estratégia de atualização
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+# Recursos (CPU e Memória)
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Healthchecks
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 30
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+# Service
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: http
+  protocol: TCP
+
+# Ingress (desabilitado por padrão)
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: demo.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: demo-tls
+  #    hosts:
+  #      - demo.example.com
+
+# Variáveis de ambiente
+env:
+  - name: PORT
+    value: "3000"
+  - name: APP_NAME
+    value: "demo"
+  - name: HEALTHCHECK_PATH
+    value: "/health"
+  - name: ENVIRONMENT
+    value: "dev"
+
+# Labels e Annotations
+labels: {}
+  # app.kubernetes.io/part-of: platform
+
+annotations: {}
+  # prometheus.io/scrape: "true"
+  # prometheus.io/port: "3000"
+  # prometheus.io/path: "/metrics"
+
+# Node selector (opcional)
+nodeSelector: {}
+
+# Tolerations (opcional)
+tolerations: []
+
+# Affinity (opcional)
+affinity: {}
+
+# Pod Disruption Budget (opcional)
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+# Service Account
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Security Context
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  fsGroup: 1001
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  fsGroup: 1001
+
